@@ -1,0 +1,19 @@
+<pluginMetaData path="fivo">
+	<name>Fivo</name>
+	<author>Fivo</author>
+	<pluginVersion>@PLUGIN_VERSION@</pluginVersion>
+	<mirthVersion>@ENGINE_VERSION@</mirthVersion>
+	<url>https://fivo.io</url>
+	<description>Fivo engine plugin. Watches channel saves against fixed rules, keeps a numbered and chained record of saves, deploys and sign-ins, and records which message became which. It refuses nothing and opens no connection.</description>
+	<serverClasses>
+		<string>io.fivo.engineplugin.FivoPlugin</string>
+	</serverClasses>
+	<controllerClasses>
+		<string weight="-1000">io.fivo.engineplugin.FivoChannelController</string>
+		<string weight="-1000">io.fivo.engineplugin.FivoEngineController</string>
+	</controllerClasses>
+	<library type="SHARED" path="fivo-shared.jar" />
+	<library type="SERVER" path="fivo-server.jar" />
+	<apiProvider type="SERVLET_INTERFACE" name="io.fivo.engineplugin.FivoServletInterface"/>
+	<apiProvider type="SERVER_CLASS" name="io.fivo.engineplugin.FivoServlet"/>
+</pluginMetaData>

@@ -1,0 +1,215 @@
+[
+  {
+    "name": "HTTP sender, https address",
+    "transport": "HTTP Sender",
+    "properties": { "host": "https://partner.example/api" },
+    "fivo_tls": true,
+    "plugin_tls": true
+  },
+  {
+    "name": "HTTP sender, http address",
+    "transport": "HTTP Sender",
+    "properties": { "host": "http://partner.example:8080/x" },
+    "fivo_tls": false,
+    "plugin_tls": false
+  },
+  {
+    "name": "HTTP sender, address made at run time",
+    "transport": "HTTP Sender",
+    "properties": { "host": "${endpoint}" },
+    "fivo_tls": null,
+    "plugin_tls": null
+  },
+  {
+    "name": "HTTP sender, https with the host made at run time",
+    "transport": "HTTP Sender",
+    "properties": { "host": "https://${partnerHost}/a" },
+    "fivo_tls": true,
+    "plugin_tls": true
+  },
+  {
+    "name": "HTTP sender, https address with a switch that says no",
+    "transport": "HTTP Sender",
+    "properties": { "host": "https://partner.example/api", "useSsl": "false" },
+    "fivo_tls": false,
+    "plugin_tls": false
+  },
+  {
+    "name": "HTTP listener",
+    "transport": "HTTP Listener",
+    "properties": { "listenerConnectorProperties": { "host": "0.0.0.0", "port": "8080" } },
+    "fivo_tls": null,
+    "plugin_tls": null
+  },
+  {
+    "name": "web service sender, https description and http location",
+    "transport": "Web Service Sender",
+    "properties": {
+      "wsdlUrl": "https://ws.partner.example/svc?wsdl",
+      "locationURI": "http://ws.partner.example/svc"
+    },
+    "fivo_tls": true,
+    "plugin_tls": true
+  },
+  {
+    "name": "TCP sender without TLS settings",
+    "transport": "TCP Sender",
+    "properties": {
+      "remoteAddress": "mllp.partner.example",
+      "remotePort": "6661",
+      "transmissionModeProperties": {}
+    },
+    "fivo_tls": null,
+    "plugin_tls": false,
+    "difference": "Fivo's rule cannot tell for a TCP connector; the plugin knows the engine's TCP connector is plain without the TLS manager's settings."
+  },
+  {
+    "name": "TCP sender with the TLS manager switched on",
+    "transport": "TCP Sender",
+    "properties": {
+      "remoteAddress": "mllp.partner.example",
+      "remotePort": "6661",
+      "transmissionModeProperties": {},
+      "pluginProperties": {
+        "org.openintegrationengine.tlsmanager.shared.properties.TLSConnectorProperties": {
+          "isTlsManagerEnabled": true,
+          "isHostnameVerificationEnabled": true,
+          "crlMode": "HARD_FAIL",
+          "ocspMode": "HARD_FAIL"
+        }
+      }
+    },
+    "fivo_tls": null,
+    "plugin_tls": true,
+    "difference": "Fivo's rule does not read the TLS manager's settings; the plugin does."
+  },
+  {
+    "name": "TCP sender with the TLS manager switched off",
+    "transport": "TCP Sender",
+    "properties": {
+      "remoteAddress": "mllp.partner.example",
+      "remotePort": "6661",
+      "transmissionModeProperties": {},
+      "pluginProperties": {
+        "org.openintegrationengine.tlsmanager.shared.properties.TLSConnectorProperties": {
+          "isTlsManagerEnabled": "false"
+        }
+      }
+    },
+    "fivo_tls": null,
+    "plugin_tls": false,
+    "difference": "As the TCP sender without TLS settings."
+  },
+  {
+    "name": "TCP sender, address written with tcp://",
+    "transport": "TCP Sender",
+    "properties": {
+      "remoteAddress": "tcp://10.1.2.3",
+      "remotePort": "6661",
+      "transmissionModeProperties": {}
+    },
+    "fivo_tls": false,
+    "plugin_tls": false
+  },
+  {
+    "name": "TCP listener",
+    "transport": "TCP Listener",
+    "properties": {
+      "listenerConnectorProperties": { "host": "0.0.0.0", "port": "6661" },
+      "transmissionModeProperties": {}
+    },
+    "fivo_tls": null,
+    "plugin_tls": false,
+    "difference": "As the TCP sender without TLS settings."
+  },
+  {
+    "name": "mail sender, no encryption",
+    "transport": "SMTP Sender",
+    "properties": { "smtpHost": "mail.partner.example", "smtpPort": "25", "encryption": "none" },
+    "fivo_tls": null,
+    "plugin_tls": false,
+    "difference": "Fivo's rule reads a setting named smtpSecure; both engines name it encryption, which the plugin reads."
+  },
+  {
+    "name": "mail sender, TLS",
+    "transport": "SMTP Sender",
+    "properties": { "smtpHost": "mail.partner.example", "smtpPort": "587", "encryption": "TLS" },
+    "fivo_tls": null,
+    "plugin_tls": true,
+    "difference": "As the mail sender without encryption."
+  },
+  {
+    "name": "mail sender, the setting name Fivo's rule reads",
+    "transport": "SMTP Sender",
+    "properties": { "smtpHost": "mail.partner.example", "smtpSecure": "ssl" },
+    "fivo_tls": true,
+    "plugin_tls": true
+  },
+  {
+    "name": "file writer, FTP",
+    "transport": "File Writer",
+    "properties": {
+      "scheme": "FTP",
+      "schemeProperties": {},
+      "host": "ftp.partner.example/out",
+      "secure": true
+    },
+    "fivo_tls": true,
+    "plugin_tls": false,
+    "difference": "The file connector's secure switch belongs to WebDAV and is on by default; Fivo's rule takes it as encryption for every scheme, the plugin only for WebDAV."
+  },
+  {
+    "name": "file writer, SFTP",
+    "transport": "File Writer",
+    "properties": {
+      "scheme": "SFTP",
+      "schemeProperties": {},
+      "host": "sftp.partner.example/out",
+      "secure": true
+    },
+    "fivo_tls": true,
+    "plugin_tls": true
+  },
+  {
+    "name": "file writer, a folder on the engine's server",
+    "transport": "File Writer",
+    "properties": {
+      "scheme": "FILE",
+      "host": "/var/made-up/out",
+      "outputPattern": "out.txt",
+      "secure": true
+    },
+    "fivo_tls": true,
+    "plugin_tls": null,
+    "difference": "As the file writer with FTP: a local folder is not a connection, and the plugin does not call it encrypted."
+  },
+  {
+    "name": "file writer, WebDAV without the secure switch",
+    "transport": "File Writer",
+    "properties": {
+      "scheme": "WEBDAV",
+      "schemeProperties": {},
+      "host": "dav.partner.example/out",
+      "secure": false
+    },
+    "fivo_tls": false,
+    "plugin_tls": false
+  },
+  {
+    "name": "database writer",
+    "transport": "Database Writer",
+    "properties": { "url": "jdbc:postgresql://db.inside.example:5432/made_up" },
+    "fivo_tls": null,
+    "plugin_tls": null
+  },
+  {
+    "name": "channel writer",
+    "transport": "Channel Writer",
+    "properties": {
+      "channelId": "11111111-1111-4111-8111-111111111111",
+      "channelTemplate": "${message.encodedData}"
+    },
+    "fivo_tls": null,
+    "plugin_tls": null
+  }
+]

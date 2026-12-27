@@ -1,0 +1,13 @@
+Fivo engine plugin
+Copyright Linkworks Inc.
+
+Licensed under the PolyForm Strict License 1.0.0. The full text is in the file LICENSE. Customers
+use the plugin in their business under their contract with Linkworks Inc.
+
+The plugin is built against, and runs inside, Mirth Connect 4.5.2 (NextGen Healthcare) and Open
+Integration Engine 4.7.0 (the Open Integration Engine project), both under the Mozilla Public
+License 2.0. It extends and calls their public classes, and uses the Bouncy Castle, Jackson and
+Rhino libraries those engines ship. None of them is copied here or shipped with the plugin, and
+their licences are unchanged.
+
+Files taken from other projects: none. Every source file in this folder was written for Fivo.
